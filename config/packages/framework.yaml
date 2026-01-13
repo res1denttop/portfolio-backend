@@ -7,6 +7,17 @@ framework:
 
     #esi: true
     #fragments: true
+    http_client:
+        scoped_clients:
+            telegram.client:
+                base_uri: 'https://api.telegram.org'
+                retry_failed:
+                    http_codes: [ 401, 403, 408, 409, 410, 500, 502, 503, 504 ]
+                    max_retries: 3
+                    delay: 1000
+                    multiplier: 3
+                    max_delay: 5000
+                    jitter: 0.3
 
 when@test:
     framework:
